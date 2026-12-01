@@ -1,5 +1,4 @@
 
-// 1) Operações: cada uma é uma arrow function
 const operacoes = {
     "+": (a, b) => a + b,
     "-": (a, b) => a - b,
@@ -7,20 +6,16 @@ const operacoes = {
     "/": (a, b) => a / b
 };
 
-// Símbolos bonitos para mostrar na tela
 const simbolos = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 
-// 2) CLOSURE: criarCalculadora guarda o estado "escondido" (variáveis privadas).
-// Só as funções devolvidas no final conseguem mexer nele.
 function criarCalculadora() {
-    let atual = "0";          // número que está sendo digitado (string)
-    let anterior = null;      // primeiro número da conta
-    let operador = null;      // "+", "-", "*" ou "/"
-    let novoNumero = true;    // o próximo dígito começa um número novo?
-    let expressao = "";       // texto pequeno em cima do visor
+    let atual = "0";          
+    let anterior = null;  
+    let operador = null;      
+    let novoNumero = true;    
+    let expressao = "";      
     let erro = false;
 
-    // Devolve uma "foto" do estado para a tela desenhar
     const estado = () => ({ visor: atual, expressao: expressao, erro: erro });
 
     const zerar = () => {
@@ -38,14 +33,12 @@ function criarCalculadora() {
         erro = true;
     };
 
-    // Se estava com erro, a próxima ação começa do zero
     const garantirSemErro = () => {
         if (erro) {
             zerar();
         }
     };
 
-    // Faz a conta anterior (operador) atual. Devolve null se dividir por zero
     const calcularParcial = () => {
         const n2 = Number(atual);
 
@@ -54,7 +47,6 @@ function criarCalculadora() {
         }
 
         const resultado = operacoes[operador](anterior, n2);
-        // Evita 0.30000000000000004 (0.1 + 0.2)
         return Number(resultado.toPrecision(12));
     };
 
@@ -63,7 +55,7 @@ function criarCalculadora() {
 
         if (novoNumero) {
             if (operador === null) {
-                expressao = ""; // começou uma conta nova depois do "="
+                expressao = "";
             }
             atual = digito;
             novoNumero = false;
@@ -115,7 +107,6 @@ function criarCalculadora() {
         garantirSemErro();
 
         if (operador !== null && !novoNumero) {
-            // Ex.: 2 + 3 + ... -> calcula 2 + 3 antes de continuar
             const parcial = calcularParcial();
             if (parcial === null) {
                 falhar("Erro: ÷ 0");
@@ -126,7 +117,6 @@ function criarCalculadora() {
         } else if (operador === null) {
             anterior = Number(atual);
         }
-        // (se o usuário só trocou o operador, aproveitamos o "anterior")
 
         operador = simbolo;
         novoNumero = true;
@@ -162,18 +152,14 @@ function criarCalculadora() {
         return estado();
     };
 
-    // Só estas funções ficam "públicas"
     return { digitar, ponto, apagar, inverter, escolherOperador, igual, limpar };
 }
-
-// ===== PARTE DA TELA (DOM) =====
 
 const calculadora = criarCalculadora();
 const visor = document.getElementById("visor");
 const expressao = document.getElementById("expressao");
 const botoes = document.querySelectorAll(".tecla");
 
-// Troca o ponto por vírgula só na hora de mostrar (padrão brasileiro)
 const formatar = (texto) => texto.replace(/\./g, ",");
 
 const desenhar = (estado) => {
@@ -186,7 +172,6 @@ const desenhar = (estado) => {
         visor.classList.remove("erro");
     }
 
-    // Diminui a fonte quando o número é grande
     if (estado.visor.length > 9) {
         visor.classList.add("pequeno");
     } else {
@@ -194,7 +179,6 @@ const desenhar = (estado) => {
     }
 };
 
-// Decide o que fazer de acordo com a ação do botão
 const executar = (acao, valor) => {
     switch (acao) {
         case "digito":
@@ -221,14 +205,12 @@ const executar = (acao, valor) => {
     }
 };
 
-// Clique nos botões
 botoes.forEach((botao) => {
     botao.addEventListener("click", () => {
         executar(botao.dataset.acao, botao.dataset.valor);
     });
 });
 
-// Teclado do computador
 document.addEventListener("keydown", (event) => {
     const tecla = event.key;
 
@@ -245,7 +227,7 @@ document.addEventListener("keydown", (event) => {
     } else if (tecla === "Escape") {
         executar("limpar");
     } else {
-        return; // outras teclas: não faz nada
+        return;
     }
 
     event.preventDefault();

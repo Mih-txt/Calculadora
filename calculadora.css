@@ -19,7 +19,6 @@ body {
     color: var(--texto);
 }
 
-/* Corpo da calculadora */
 .calculadora {
     width: 340px;
     max-width: 100%;
@@ -36,7 +35,6 @@ body {
         0 25px 45px rgba(0, 0, 0, 0.55);
 }
 
-/* Tela (display) */
 .tela {
     background: linear-gradient(180deg, #34342f, var(--tela));
     border: 4px solid #571017;
@@ -76,7 +74,6 @@ body {
     color: #f0a39a;
 }
 
-/* Teclado em grade: 4 colunas */
 .teclado {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -99,13 +96,11 @@ body {
     transition: transform 0.05s, box-shadow 0.05s;
 }
 
-/* Teclas de operação e da linha de cima: mais escuras */
 .tecla.escura {
     background: linear-gradient(180deg, #62101a, var(--tecla-escura));
     border-color: #3f070c;
 }
 
-/* O "+" ocupa duas linhas, como na foto */
 .tecla.mais {
     grid-row: span 2;
     height: auto;
