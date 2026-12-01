@@ -1,0 +1,151 @@
+
+:root {
+    --corpo: #6d1119;
+    --corpo-claro: #7e1a22;
+    --tecla: #7f232b;
+    --tecla-escura: #54090f;
+    --sombra-tecla: #3a0509;
+    --texto: #ecd6d6;
+    --tela: #3d3d39;
+}
+
+body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 35%, #741019 0%, var(--fundo) 55%, #3f070b 100%);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto);
+}
+
+/* Corpo da calculadora */
+.calculadora {
+    width: 340px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 30px 24px;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, var(--corpo-claro), var(--corpo));
+    border-radius: 38px;
+    border: 3px solid #8a2a31;
+    box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.18),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.35),
+        0 0 0 6px rgba(80, 8, 14, 0.7),
+        0 25px 45px rgba(0, 0, 0, 0.55);
+}
+
+/* Tela (display) */
+.tela {
+    background: linear-gradient(180deg, #34342f, var(--tela));
+    border: 4px solid #571017;
+    border-radius: 12px;
+    padding: 10px 14px 12px 14px;
+    margin-bottom: 26px;
+    text-align: right;
+    box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.6),
+        0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.expressao {
+    min-height: 1.3em;
+    font-size: 0.9em;
+    color: #9d9b92;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.visor {
+    font-size: 2.4em;
+    line-height: 1.2;
+    color: #dedcd4;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.visor.pequeno {
+    font-size: 1.7em;
+    line-height: 1.7;
+}
+
+.visor.erro {
+    font-size: 1.4em;
+    line-height: 2;
+    color: #f0a39a;
+}
+
+/* Teclado em grade: 4 colunas */
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.tecla {
+    height: 56px;
+    font-family: inherit;
+    font-size: 1.5em;
+    color: var(--texto);
+    background: linear-gradient(180deg, #8c2a33, var(--tecla));
+    border: 2px solid #5a0f16;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.22),
+        0 5px 0 var(--sombra-tecla),
+        0 8px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.05s, box-shadow 0.05s;
+}
+
+/* Teclas de operação e da linha de cima: mais escuras */
+.tecla.escura {
+    background: linear-gradient(180deg, #62101a, var(--tecla-escura));
+    border-color: #3f070c;
+}
+
+/* O "+" ocupa duas linhas, como na foto */
+.tecla.mais {
+    grid-row: span 2;
+    height: auto;
+}
+
+.tecla:hover {
+    filter: brightness(1.12);
+}
+
+.tecla:active {
+    transform: translateY(4px);
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.15),
+        0 1px 0 var(--sombra-tecla),
+        0 2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.tecla:focus-visible {
+    outline: 3px solid #f0c9a0;
+    outline-offset: 2px;
+}
+
+.rodape {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9em;
+}
+
+.rodape a {
+    color: var(--texto);
+}
+
+@media (max-width: 380px) {
+    .calculadora {
+        padding: 22px 16px 24px 16px;
+    }
+    .teclado {
+        gap: 11px;
+    }
+    .tecla {
+        height: 50px;
+    }
+}
